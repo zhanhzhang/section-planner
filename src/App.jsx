@@ -75,99 +75,217 @@ export default function App() {
   }
 
   return (
-    <div className="max-w-3xl mx-auto p-6">
-      <h1 className="text-3xl font-extrabold mb-2">RetireWise – Retirement Planner</h1>
-      <p className="text-gray-600 mb-6">Enter your details. </p>
-
-      <form onSubmit={handleSubmit} className="space-y-4">
-        <Section title="Core Assumptions">
-          <div className="grid grid-cols-2 gap-4">
-            <label className="block">
-              <div className="text-sm mb-1">Current Age</div>
-              <input className="w-full border rounded-lg px-3 py-2" type="number" value={currentAge} onChange={(e)=>setCurrentAge(Number(e.target.value))} />
-            </label>
-            <label className="block">
-              <div className="text-sm mb-1">Desired Retirement Age</div>
-              <input className="w-full border rounded-lg px-3 py-2" type="number" value={retirementAge} onChange={(e)=>setRetirementAge(Number(e.target.value))} />
-            </label>
-            <label className="block">
-              <div className="text-sm mb-1">Current Annual Income ($)</div>
-              <input className="w-full border rounded-lg px-3 py-2" type="number" step="0.01" value={income} onChange={(e)=>setIncome(Number(e.target.value))} />
-            </label>
-            <label className="block">
-              <div className="text-sm mb-1">Annual Expenses ($)</div>
-              <input className="w-full border rounded-lg px-3 py-2" type="number" step="0.01" value={expenses} onChange={(e)=>setExpenses(Number(e.target.value))} />
-            </label>
-            <label className="block">
-              <div className="text-sm mb-1">Expected Return Rate (e.g., 0.05)</div>
-              <input className="w-full border rounded-lg px-3 py-2" type="number" step="0.0001" value={returnRate} onChange={(e)=>setReturnRate(Number(e.target.value))} />
-            </label>
-            <label className="block">
-              <div className="text-sm mb-1">Inflation Rate (e.g., 0.02)</div>
-              <input className="w-full border rounded-lg px-3 py-2" type="number" step="0.0001" value={inflationRate} onChange={(e)=>setInflationRate(Number(e.target.value))} />
-            </label>
+    <div className="app-shell">
+      <div className="app-card">
+        <header className="app-header">
+          <div>
+            <div className="app-title">
+              RetireWise
+              <span className="app-badge">Planner</span>
+            </div>
+            <p className="app-subtitle">
+              Model your retirement plan with contributions, pensions, and Social Security all in one place.
+            </p>
           </div>
-        </Section>
+          <div className="text-sm text-gray-600">
+            <div>Net worth today</div>
+            <div className="text-xl font-semibold">
+              ${netWorth.toLocaleString()}
+            </div>
+          </div>
+        </header>
 
-        <ContributionSection
-          afterTax={contribAfterTax}
-          setAfterTax={setContribAfterTax}
-          taxDeferred={contribTaxDeferred}
-          setTaxDeferred={setContribTaxDeferred}
-          taxFree={contribTaxFree}
-          setTaxFree={setContribTaxFree}
-        />
+        <div className="app-layout">
+          <section className="app-form-panel">
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <Section title="Core Assumptions">
+                <div className="grid grid-cols-2 gap-4">
+                  <label className="block">
+                    <div className="text-sm mb-1">Current age</div>
+                    <input
+                      className="w-full border rounded-lg px-3 py-2"
+                      type="number"
+                      value={currentAge}
+                      onChange={(e) => setCurrentAge(Number(e.target.value))}
+                    />
+                  </label>
+                  <label className="block">
+                    <div className="text-sm mb-1">Target retirement age</div>
+                    <input
+                      className="w-full border rounded-lg px-3 py-2"
+                      type="number"
+                      value={retirementAge}
+                      onChange={(e) =>
+                        setRetirementAge(Number(e.target.value))
+                      }
+                    />
+                  </label>
+                  <label className="block">
+                    <div className="text-sm mb-1">Current annual income ($)</div>
+                    <input
+                      className="w-full border rounded-lg px-3 py-2"
+                      type="number"
+                      step="0.01"
+                      value={income}
+                      onChange={(e) => setIncome(Number(e.target.value))}
+                    />
+                  </label>
+                  <label className="block">
+                    <div className="text-sm mb-1">Annual expenses ($)</div>
+                    <input
+                      className="w-full border rounded-lg px-3 py-2"
+                      type="number"
+                      step="0.01"
+                      value={expenses}
+                      onChange={(e) => setExpenses(Number(e.target.value))}
+                    />
+                  </label>
+                  <label className="block">
+                    <div className="text-sm mb-1">
+                      Expected return rate (e.g. 0.05)
+                    </div>
+                    <input
+                      className="w-full border rounded-lg px-3 py-2"
+                      type="number"
+                      step="0.0001"
+                      value={returnRate}
+                      onChange={(e) => setReturnRate(Number(e.target.value))}
+                    />
+                  </label>
+                  <label className="block">
+                    <div className="text-sm mb-1">
+                      Inflation rate (e.g. 0.02)
+                    </div>
+                    <input
+                      className="w-full border rounded-lg px-3 py-2"
+                      type="number"
+                      step="0.0001"
+                      value={inflationRate}
+                      onChange={(e) =>
+                        setInflationRate(Number(e.target.value))
+                      }
+                    />
+                  </label>
+                </div>
+              </Section>
 
-        <CurrentSavingsSection
-          afterTax={savAfterTax}
-          setAfterTax={setSavAfterTax}
-          taxDeferred={savTaxDeferred}
-          setTaxDeferred={setSavTaxDeferred}
-          taxFree={savTaxFree}
-          setTaxFree={setSavTaxFree}
-        />
+              <ContributionSection
+                afterTax={contribAfterTax}
+                setAfterTax={setContribAfterTax}
+                taxDeferred={contribTaxDeferred}
+                setTaxDeferred={setContribTaxDeferred}
+                taxFree={contribTaxFree}
+                setTaxFree={setContribTaxFree}
+              />
 
-        <PensionSection
-          payout={pensionYearly}
-          setPayout={setPensionYearly}
-          startDate={pensionStart}
-          setStartDate={setPensionStart}
-        />
+              <CurrentSavingsSection
+                afterTax={savAfterTax}
+                setAfterTax={setSavAfterTax}
+                taxDeferred={savTaxDeferred}
+                setTaxDeferred={setSavTaxDeferred}
+                taxFree={savTaxFree}
+                setTaxFree={setSavTaxFree}
+              />
 
-        <SocialSecuritySection
-          startingAge={ssStartAge}
-          setStartingAge={setSsStartAge}
-          monthlyBenefit={ssMonthly}
-          setMonthlyBenefit={setSsMonthly}
-        />
+              <PensionSection
+                payout={pensionYearly}
+                setPayout={setPensionYearly}
+                startDate={pensionStart}
+                setStartDate={setPensionStart}
+              />
 
-        <button
-          type="submit"
-          disabled={loading}
-          className="mt-2 px-4 py-2 rounded-xl bg-blue-600 text-white hover:bg-blue-700 disabled:opacity-50"
-        >
-          {loading ? "Calculating…" : "Calculate"}
-        </button>
-      </form>
+              <SocialSecuritySection
+                startingAge={ssStartAge}
+                setStartingAge={setSsStartAge}
+                monthlyBenefit={ssMonthly}
+                setMonthlyBenefit={setSsMonthly}
+              />
 
-      {error && (
-        <div className="mt-4 text-red-600"><strong>Error:</strong> {error}</div>
-      )}
+              <button
+                type="submit"
+                disabled={loading}
+                className="mt-2 px-4 py-2 rounded-xl bg-blue-600 text-white"
+              >
+                {loading ? "Calculating…" : "Run retirement projection"}
+              </button>
 
-      {result && (
-        <div className="mt-4 bg-white shadow-md rounded-2xl p-4">
-          <h2 className="text-xl font-semibold">Results</h2>
-          {result.retireAge !== null ? (
-            <ul className="mt-2 space-y-1">
-              <li>✅ Retirement Age: <strong>{result.retireAge}</strong></li>
-              <li>💰 Projected Savings: ${Number(result.finalSavings).toLocaleString()}</li>
-              <li>📤 Safe Withdrawal (4% rule): ${Number(result.safeWithdraw).toLocaleString()}/year</li>
-            </ul>
-          ) : (
-            <p className="text-red-600">❌ Not sustainable before age 100. Adjust savings/expenses.</p>
-          )}
+              {error && (
+                <div className="mt-4 text-red-600">
+                  <strong>Error:</strong> {error}
+                </div>
+              )}
+            </form>
+          </section>
+
+          <aside className="app-summary-panel">
+            <div className="app-summary-title">Retirement outlook</div>
+            <div className="app-summary-main">
+              <div>
+                <div className="app-summary-main-number">
+                  {result && result.retireAge !== null
+                    ? result.retireAge
+                    : retirementAge}
+                </div>
+                <div style={{ fontSize: 12, opacity: 0.8 }}>
+                  Projected retirement age
+                </div>
+              </div>
+              <div className="app-summary-tag">
+                {result && result.retireAge !== null
+                  ? "Based on your inputs"
+                  : "Estimate based on target age"}
+              </div>
+            </div>
+
+            <div className="app-summary-grid">
+              <div>
+                <div className="app-summary-item-label">Projected savings</div>
+                <div className="app-summary-item-value">
+                  {result && result.finalSavings
+                    ? `$${Number(result.finalSavings).toLocaleString()}`
+                    : "—"}
+                </div>
+              </div>
+              <div>
+                <div className="app-summary-item-label">Safe withdrawal (4%)</div>
+                <div className="app-summary-item-value">
+                  {result && result.safeWithdraw
+                    ? `$${Number(result.safeWithdraw).toLocaleString()}/yr`
+                    : "—"}
+                </div>
+              </div>
+              <div>
+                <div className="app-summary-item-label">Annual contributions</div>
+                <div className="app-summary-item-value">
+                  ${(
+                    (contribAfterTax || 0) +
+                    (contribTaxDeferred || 0) +
+                    (contribTaxFree || 0)
+                  ).toLocaleString()}
+                </div>
+              </div>
+              <div>
+                <div className="app-summary-item-label">Current savings</div>
+                <div className="app-summary-item-value">
+                  ${netWorth.toLocaleString()}
+                </div>
+              </div>
+            </div>
+
+            <div className="app-summary-footer">
+              {result ? (
+                result.retireAge !== null ? (
+                  <>You&apos;re on track for a sustainable retirement assuming markets follow your return and inflation assumptions.</>
+                ) : (
+                  <>Your plan is not yet sustainable before age 100. Consider increasing savings, delaying retirement, or lowering expenses.</>
+                )
+              ) : (
+                <>Adjust your assumptions on the left, then run a projection to see whether your plan is on track.</>
+              )}
+            </div>
+          </aside>
         </div>
-      )}
+      </div>
     </div>
   );
 }
