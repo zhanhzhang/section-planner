@@ -54,10 +54,15 @@ export default function DownloadCSVButton({ pathData, filename = "retirewise_pro
     <button
       type="button"
       onClick={onDownload}
-      className="px-3 py-2 rounded-lg border bg-white hover:bg-gray-50 text-gray-700"
+      className="px-4 py-2.5 rounded-lg border-2 border-indigo-300 bg-white hover:bg-indigo-50 text-indigo-700 font-medium transition-all shadow-sm hover:shadow-md"
       title="Download yearly projection as CSV"
     >
-      ⬇️ Download CSV
+      <span className="flex items-center gap-2">
+        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+        </svg>
+        Download CSV
+      </span>
     </button>
   );
 }

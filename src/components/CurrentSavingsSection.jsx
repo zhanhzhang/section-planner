@@ -9,7 +9,9 @@ export default function CurrentSavingsSection({ afterTax, setAfterTax, taxDeferr
       <FieldRow label="After‑Tax" suffix="$" value={afterTax} onChange={setAfterTax} />
       <FieldRow label="Tax‑Deferred" suffix="$" value={taxDeferred} onChange={setTaxDeferred} />
       <FieldRow label="Tax‑Free" suffix="$" value={taxFree} onChange={setTaxFree} />
-      <div className="text-right text-sm text-gray-600 mt-2">Total: ${total.toLocaleString()}</div>
+      <div className="text-right text-sm font-semibold text-indigo-700 mt-3 pt-3 border-t border-gray-200">
+        Total: <span className="text-lg">${total.toLocaleString()}</span>
+      </div>
     </Section>
   );
 }

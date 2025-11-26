@@ -209,72 +209,102 @@ export default function App() {
   }
 
   return (
-    <div className="max-w-3xl mx-auto p-6">
-      <h1 className="text-3xl font-extrabold mb-2">RetireWise – Retirement Planner</h1>
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50">
+      <div className="max-w-4xl mx-auto px-4 py-8 sm:px-6 lg:px-8">
+        <div className="text-center mb-8">
+          <h1 className="text-4xl sm:text-5xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent mb-2">
+            RetireWise
+          </h1>
+          <p className="text-lg text-gray-600 mt-2">Retirement Planner</p>
+        </div>
 
-      <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} className="space-y-6">
         {/* Combined: Identity & Timeline (DOB, Age, Retirement Age, Retirement Date) */}
         <Section title="Identity & Timeline">
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <label className="block">
-              <div className="text-sm mb-1">Date of Birth</div>
+              <div className="text-sm font-medium text-gray-700 mb-1.5">Date of Birth</div>
               <input
-                className="w-full border rounded-lg px-3 py-2"
+                className="w-full border-2 border-gray-200 rounded-lg px-4 py-2.5 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 transition-all outline-none bg-white"
                 type="date"
                 value={dob}
                 onChange={(e) => onDobChange(e.target.value)}
               />
             </label>
             <label className="block">
-              <div className="text-sm mb-1">Age</div>
+              <div className="text-sm font-medium text-gray-700 mb-1.5">Age</div>
               <input
-                className="w-full border rounded-lg px-3 py-2"
+                className="w-full border-2 border-gray-200 rounded-lg px-4 py-2.5 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 transition-all outline-none bg-white"
                 type="number"
                 value={age}
                 onChange={(e) => onAgeChange(e.target.value)}
               />
             </label>
             <label className="block">
-              <div className="text-sm mb-1">Retirement Age</div>
+              <div className="text-sm font-medium text-gray-700 mb-1.5">Retirement Age</div>
               <input
-                className="w-full border rounded-lg px-3 py-2"
+                className="w-full border-2 border-gray-200 rounded-lg px-4 py-2.5 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 transition-all outline-none bg-white"
                 type="number"
                 value={retirementAge}
                 onChange={(e) => onRetirementAgeChange(e.target.value)}
               />
             </label>
             <label className="block">
-              <div className="text-sm mb-1">Retirement Date</div>
+              <div className="text-sm font-medium text-gray-700 mb-1.5">Retirement Date</div>
               <input
-                className="w-full border rounded-lg px-3 py-2"
+                className="w-full border-2 border-gray-200 rounded-lg px-4 py-2.5 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 transition-all outline-none bg-white"
                 type="date"
                 value={retirementDate || ""}
                 onChange={(e) => onRetirementDateChange(e.target.value)}
               />
             </label>
           </div>
-          <p className="text-sm text-gray-600 mt-2">
-            Change <b>DOB</b> or <b>Age</b> — the other updates automatically. Retirement Age/Date also stay in sync.
+          <p className="text-sm text-gray-500 mt-3 bg-blue-50 border border-blue-100 rounded-lg p-3">
+            💡 Change <b>DOB</b> or <b>Age</b> — the other updates automatically. Retirement Age/Date also stay in sync.
           </p>
         </Section>
 
         <Section title="Core Assumptions">
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <label className="block">
-              <div className="text-sm mb-1">Current Annual Income ($)</div>
-              <input className="w-full border rounded-lg px-3 py-2" type="number" step="0.01" value={income} onChange={(e)=>setIncome(Number(e.target.value))} />
+              <div className="text-sm font-medium text-gray-700 mb-1.5">Current Annual Income ($)</div>
+              <input 
+                className="w-full border-2 border-gray-200 rounded-lg px-4 py-2.5 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 transition-all outline-none bg-white" 
+                type="number" 
+                step="0.01" 
+                value={income} 
+                onChange={(e)=>setIncome(Number(e.target.value))} 
+              />
             </label>
             <label className="block">
-              <div className="text-sm mb-1">Annual Expenses ($)</div>
-              <input className="w-full border rounded-lg px-3 py-2" type="number" step="0.01" value={expenses} onChange={(e)=>setExpenses(Number(e.target.value))} />
+              <div className="text-sm font-medium text-gray-700 mb-1.5">Annual Expenses ($)</div>
+              <input 
+                className="w-full border-2 border-gray-200 rounded-lg px-4 py-2.5 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 transition-all outline-none bg-white" 
+                type="number" 
+                step="0.01" 
+                value={expenses} 
+                onChange={(e)=>setExpenses(Number(e.target.value))} 
+              />
             </label>
             <label className="block">
-              <div className="text-sm mb-1">Expected Return Rate (e.g., 0.05)</div>
-              <input className="w-full border rounded-lg px-3 py-2" type="number" step="0.0001" value={returnRate} onChange={(e)=>setReturnRate(Number(e.target.value))} />
+              <div className="text-sm font-medium text-gray-700 mb-1.5">Expected Return Rate (e.g., 0.05)</div>
+              <input 
+                className="w-full border-2 border-gray-200 rounded-lg px-4 py-2.5 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 transition-all outline-none bg-white" 
+                type="number" 
+                step="0.0001" 
+                value={returnRate} 
+                onChange={(e)=>setReturnRate(Number(e.target.value))} 
+              />
             </label>
             <label className="block">
-              <div className="text-sm mb-1">Inflation Rate (e.g., 0.02)</div>
-              <input className="w-full border rounded-lg px-3 py-2" type="number" step="0.0001" value={inflationRate} onChange={(e)=>setInflationRate(Number(e.target.value))} />
+              <div className="text-sm font-medium text-gray-700 mb-1.5">Inflation Rate (e.g., 0.02)</div>
+              <input 
+                className="w-full border-2 border-gray-200 rounded-lg px-4 py-2.5 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 transition-all outline-none bg-white" 
+                type="number" 
+                step="0.0001" 
+                value={inflationRate} 
+                onChange={(e)=>setInflationRate(Number(e.target.value))} 
+              />
             </label>
           </div>
         </Section>
@@ -310,59 +340,99 @@ export default function App() {
           monthlyBenefit={ssMonthly}
           setMonthlyBenefit={setSsMonthly}
         />
-        <div className="flex items-center gap-3 -mt-2 mb-4">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 -mt-2 mb-4 p-4 bg-amber-50 border border-amber-200 rounded-lg">
           <button
             type="button"
             onClick={() => setWorked30(!worked30)}
-            className={`px-3 py-2 rounded-lg border ${worked30 ? "bg-green-100 border-green-400 text-green-800" : "bg-white text-gray-700"}`}
+            className={`px-4 py-2.5 rounded-lg border-2 font-medium transition-all ${
+              worked30 
+                ? "bg-green-500 border-green-600 text-white shadow-md hover:bg-green-600" 
+                : "bg-white border-gray-300 text-gray-700 hover:border-indigo-400 hover:bg-indigo-50"
+            }`}
             title="If yes, we floor the estimated SS benefit at $1,000/month"
           >
             {worked30 ? "✅ Worked 30+ Years" : "Worked 30+ Years?"}
           </button>
-          <span className="text-sm text-gray-500">
+          <span className="text-sm text-gray-600 flex-1">
             SS benefit is auto‑prefilled from income as a 30‑year average. You can overwrite it.
           </span>
         </div>
 
         <DebtsSection debts={debts} setDebts={setDebts} />
 
-        <button
-          type="submit"
-          disabled={loading}
-          className="mt-2 px-4 py-2 rounded-xl bg-blue-600 text-white hover:bg-blue-700 disabled:opacity-50"
-        >
-          {loading ? "Calculating…" : "Calculate"}
-        </button>
+        <div className="flex justify-center pt-4">
+          <button
+            type="submit"
+            disabled={loading}
+            className="px-8 py-3.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-semibold text-lg shadow-lg hover:from-indigo-700 hover:to-purple-700 disabled:opacity-50 disabled:cursor-not-allowed transform hover:scale-105 transition-all duration-200"
+          >
+            {loading ? (
+              <span className="flex items-center gap-2">
+                <svg className="animate-spin h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                  <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                  <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+                Calculating…
+              </span>
+            ) : (
+              "Calculate Retirement Plan"
+            )}
+          </button>
+        </div>
       </form>
 
       {error && (
-        <div className="mt-4 text-red-600"><strong>Error:</strong> {error}</div>
+        <div className="mt-6 bg-red-50 border-2 border-red-200 rounded-xl p-4">
+          <div className="flex items-center gap-2 text-red-700">
+            <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+              <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clipRule="evenodd" />
+            </svg>
+            <strong>Error:</strong> {error}
+          </div>
+        </div>
       )}
 
       {result && (
-        <div className="mt-4 bg-white shadow-md rounded-2xl p-4">
-          <h2 className="text-xl font-semibold">Results</h2>
+        <div className="mt-8 bg-white shadow-xl rounded-2xl p-6 sm:p-8 border border-gray-100">
+          <h2 className="text-2xl font-bold text-gray-800 mb-6 flex items-center gap-2">
+            <span className="text-3xl">📊</span>
+            Results
+          </h2>
           {result.retireAge !== null ? (
-            <ul className="mt-2 space-y-1">
-              <li>✅ Retirement Age: <strong>{result.retireAge}</strong></li>
-              <li>💰 Projected Savings: ${Number(result.finalSavings).toLocaleString()}</li>
-              <li>📤 Safe Withdrawal (4% rule): ${Number(result.safeWithdraw).toLocaleString()}/year</li>
-            </ul>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+              <div className="bg-gradient-to-br from-green-50 to-emerald-50 border-2 border-green-200 rounded-xl p-4">
+                <div className="text-sm text-gray-600 mb-1">Retirement Age</div>
+                <div className="text-2xl font-bold text-green-700">{result.retireAge}</div>
+              </div>
+              <div className="bg-gradient-to-br from-blue-50 to-cyan-50 border-2 border-blue-200 rounded-xl p-4">
+                <div className="text-sm text-gray-600 mb-1">Projected Savings</div>
+                <div className="text-2xl font-bold text-blue-700">${Number(result.finalSavings).toLocaleString()}</div>
+              </div>
+              <div className="bg-gradient-to-br from-purple-50 to-pink-50 border-2 border-purple-200 rounded-xl p-4">
+                <div className="text-sm text-gray-600 mb-1">Safe Withdrawal (4%)</div>
+                <div className="text-2xl font-bold text-purple-700">${Number(result.safeWithdraw).toLocaleString()}/year</div>
+              </div>
+            </div>
           ) : (
-            <p className="text-red-600">❌ Not sustainable before age 100. Adjust savings/expenses.</p>
+            <div className="bg-red-50 border-2 border-red-200 rounded-xl p-4 mb-6">
+              <p className="text-red-700 font-medium">❌ Not sustainable before age 100. Adjust savings/expenses.</p>
+            </div>
           )}
 
           {result && result.path && result.path.length > 0 && (
             <div className="mt-6">
-              <h3 className="text-lg font-semibold mb-2">Portfolio Balance by Age</h3>
-              <ResultsChart data={result.path} />
-              <div className="mt-2 flex gap-3 items-center">
+              <h3 className="text-xl font-semibold mb-4 text-gray-800">Portfolio Balance by Age</h3>
+              <div className="bg-gray-50 rounded-xl p-4 border border-gray-200">
+                <ResultsChart data={result.path} />
+              </div>
+              <div className="mt-4 flex gap-3 items-center">
                 <DownloadCSVButton pathData={result.path} />
               </div>
             </div>
           )}
         </div>
       )}
+      </div>
     </div>
   );
 }
