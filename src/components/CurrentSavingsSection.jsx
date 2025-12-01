@@ -3,7 +3,11 @@ import FieldRow from "./FieldRow";
 import Section from "./Section";
 
 export default function CurrentSavingsSection({ afterTax, setAfterTax, taxDeferred, setTaxDeferred, taxFree, setTaxFree }) {
-  const total = (afterTax || 0) + (taxDeferred || 0) + (taxFree || 0);
+  const total =
+    (Number(afterTax) || 0) +
+    (Number(taxDeferred) || 0) +
+    (Number(taxFree) || 0);
+
   return (
     <Section title="Current Savings">
       <FieldRow label="After‑Tax(e.g., Savings Account)" suffix="$" value={afterTax} onChange={setAfterTax} />
